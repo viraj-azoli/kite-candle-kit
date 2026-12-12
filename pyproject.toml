@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kite-candle-kit"
+version = "0.1.0"
+description = "Aggregate one-minute OHLCV data into session-aligned bars with explicit gap detection."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{name = "viraj-azoli"}]
+keywords = ["ohlcv", "candles", "timeseries", "kite", "resampling"]
+dependencies = []
+
+[project.urls]
+Source = "https://github.com/viraj-azoli/kite-candle-kit"
+Issues = "https://github.com/viraj-azoli/kite-candle-kit/issues"
+
+[project.scripts]
+kite-candles = "kite_candle_kit.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
