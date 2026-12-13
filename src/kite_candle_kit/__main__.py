@@ -24,7 +24,8 @@ def main() -> None:
         if bar["complete"] or not args.complete_only:
             writer.writerow({**bar, "time": bar["time"].isoformat()})
 
-    location = args.input
+    source_name = "-" if args.input == "-" else "input"
+    location = source_name
     try:
         stream = CandleAggregator(args.minutes, emit, session_start=args.start)
         source = nullcontext(sys.stdin) if args.input == "-" else open(
@@ -37,10 +38,14 @@ def main() -> None:
                 parser.error("CSV needs time (or date), open, high, low, close, volume")
             writer.writeheader()
             for row in reader:
-                location = f"{args.input}:{reader.line_num}"
+                location = f"{source_name}:{reader.line_num}"
                 stream.on_tick(row)
             stream.flush()
-    except (OSError, KeyError, TypeError, ValueError, OverflowError, csv.Error) as error:
+    except OSError as error:
+        parser.error(f"{location}: I/O error ({error.errno})")
+    except (UnicodeError, csv.Error):
+        parser.error(f"{location}: invalid UTF-8 or CSV structure")
+    except (KeyError, TypeError, ValueError, OverflowError) as error:
         parser.error(f"{location}: {error}")
 
 

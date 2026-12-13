@@ -18,7 +18,10 @@ def _normalize(row: Mapping) -> dict:
             raise ValueError("expected an ISO timestamp with date and time")
         if stamp.endswith("Z"):
             stamp = stamp[:-1] + "+00:00"
-        stamp = datetime.fromisoformat(stamp)
+        try:
+            stamp = datetime.fromisoformat(stamp)
+        except ValueError:
+            raise ValueError("expected an ISO timestamp with date and time") from None
     if not isinstance(stamp, datetime):
         raise TypeError("time or date must be a datetime or ISO timestamp")
     if stamp.second or stamp.microsecond:
@@ -30,7 +33,10 @@ def _normalize(row: Mapping) -> dict:
         if isinstance(value, bool) or not isinstance(value, (int, float, str)):
             raise TypeError(f"{key} must be numeric")
         if isinstance(value, str):
-            value = int(value) if value.isdecimal() else float(value)
+            try:
+                value = int(value) if value.isdecimal() else float(value)
+            except ValueError:
+                raise ValueError(f"{key} must be numeric") from None
         if not math.isfinite(value):
             raise ValueError(f"{key} must be finite")
         values[key] = value

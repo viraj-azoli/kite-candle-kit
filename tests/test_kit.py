@@ -191,3 +191,17 @@ class CommandTests(unittest.TestCase):
 
     def test_missing_header(self):
         self.assertEqual(self.run_cli(data="open,close\n").returncode, 2)
+
+    def test_invalid_cells_are_not_echoed(self):
+        for row in ("2026-01-05T09:30,example-private-cell,1,1,1,1",
+                    "2026-01-05Tprivate-cell,1,1,1,1,1"):
+            result = self.run_cli(data=SAMPLE.read_text() + row + "\n")
+            self.assertEqual(result.returncode, 2)
+            self.assertNotIn("private-cell", result.stderr)
+            self.assertIn("-:7", result.stderr)
+
+    def test_file_errors_omit_private_paths(self):
+        result = self.run_cli("private-example-folder/missing-file.csv")
+        self.assertEqual(result.returncode, 2)
+        self.assertNotIn("private-example-folder", result.stderr)
+        self.assertNotIn("missing-file.csv", result.stderr)

@@ -8,3 +8,27 @@ build/
 .coverage
 .env*
 .DS_Store
+
+# Keep local exports, credentials and diagnostic files out of commits.
+*.csv
+!/examples/minutes.csv
+*.tsv
+*.xlsx
+*.parquet
+*.jsonl
+*.db
+*.sqlite*
+*.log
+*.pem
+*.p12
+*.key
+*.pfx
+*.pypirc
+*.netrc
+*.kdbx
+credentials.*
+secrets.*
+*.token
+data/
+private/
+local/

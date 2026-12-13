@@ -4,6 +4,8 @@ Turn a stream of one-minute OHLCV candles into larger bars with a daily start ti
 
 For example, a 60-minute bar anchored at 09:15 includes 09:15 through 10:14. A missing 09:47 candle leaves a 59-minute sample. The kit marks that bar incomplete so you can filter it out.
 
+[Tests](https://github.com/viraj-azoli/kite-candle-kit/actions/workflows/tests.yml) · [Releases](https://github.com/viraj-azoli/kite-candle-kit/releases) · [Good first issues](https://github.com/viraj-azoli/kite-candle-kit/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22)
+
 ## Try it in a minute
 
 From a checkout of this repository, run the sample with synthetic data.
@@ -24,7 +26,7 @@ The second bar is missing 09:19. Use `--complete-only` to skip it. Omit the file
 To install directly from GitHub with Git available, run
 
 ```sh
-python -m pip install "git+https://github.com/viraj-azoli/kite-candle-kit.git@v0.1.0"
+python -m pip install "git+https://github.com/viraj-azoli/kite-candle-kit.git@v0.1.1"
 ```
 
 ## Python
@@ -74,5 +76,7 @@ Intervals range from 1 to 1,440 minutes and default to 15. The daily anchor defa
 This independent project processes data you provide. It requires no account, API credentials, broker SDK or network connection at runtime. It is unaffiliated with Zerodha.
 
 ## Contributing
+
+Use synthetic data in public discussions. [Report security or privacy problems privately](https://github.com/viraj-azoli/kite-candle-kit/security/advisories/new).
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) to run the tests or suggest a change. The [MIT license](LICENSE) covers this project.
