@@ -73,6 +73,33 @@ stream.flush()
 
 Intervals range from 1 to 1,440 minutes and default to 15. The daily anchor defaults to midnight. Windows include the start and exclude the end. If the interval does not divide a day, the last window before the anchor is partial. The anchor sets alignment only. Filter out holidays and off-session rows upstream. Duplicate or decreasing timestamps are rejected.
 
+### Converting cumulative volume
+
+If an export gives the running volume for a session, subtract the preceding
+cumulative total before passing each finalized minute to the aggregator.
+
+For example, with a 09:15 session start and a 3-minute window:
+
+| Session | Minute | Cumulative total | Per-minute volume |
+| --- | --- | ---: | ---: |
+| Jan 5 | 09:15 | 20 | 20 |
+| Jan 5 | 09:16 | 50 | 30 |
+| Jan 5 | 09:17 | 65 | 15 |
+| Jan 6 | 09:15 | 10 | 10 |
+| Jan 6 | 09:16 | 25 | 15 |
+| Jan 6 | 09:17 | 40 | 15 |
+
+The first bar has volume 65 (20 + 30 + 15), not 135 (20 + 50 + 65).
+The second bar has volume 40. Reset the preceding total to zero only at a
+known session reset, not at each aggregation window.
+
+This assumes each cumulative total includes that finalized minute. If your
+first row is mid-session and the preceding total is unknown, the first
+minute's volume cannot be recovered from that row alone. Obtain the
+preceding total or omit that observation rather than treating the entire
+running total as one minute. Start differencing again once two consecutive
+totals from the same session are available.
+
 This independent project processes data you provide. It requires no account, API credentials, broker SDK or network connection at runtime. It is unaffiliated with Zerodha.
 
 ## Contributing
