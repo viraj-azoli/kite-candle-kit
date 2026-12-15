@@ -42,6 +42,19 @@ class AggregationTests(unittest.TestCase):
                               session_start=time(9, 15)))
         self.assertEqual([b["time"] for b in bars], [START + timedelta(days=d) for d in (-1, 0, 1)])
 
+    def test_short_final_window_stops_at_daily_anchor(self):
+        rows = [minute(i) for i in range(1400, 1440)]
+        rows.append(minute(1440, volume=17))
+        final, first = aggregate(rows, 50, session_start=time(9, 15))
+
+        self.assertEqual(final["time"], START + timedelta(days=1, minutes=-40))
+        self.assertEqual(final["minutes"], 40)
+        self.assertFalse(final["complete"])
+        self.assertEqual(final["volume"], 160)
+        self.assertEqual(first["time"], START + timedelta(days=1))
+        self.assertEqual(first["minutes"], 1)
+        self.assertEqual(first["volume"], 17)
+
     def test_gaps_are_not_filled(self):
         self.assertEqual([b["minutes"] for b in aggregate([minute(0), minute(60)], 5)], [1, 1])
 
