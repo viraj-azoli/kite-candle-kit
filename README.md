@@ -47,6 +47,16 @@ assert bar["complete"] and bar["volume"] == 50
 
 For streaming input, keep a single aggregator alive and submit each **finalized one-minute candle** once. See the [runnable example](examples/stream.py).
 
+When instruments share timestamps, route each row to its own instrument's
+aggregator. Run [the interleaved example](examples/interleaved.py) with
+`python examples/interleaved.py`. B misses 09:16, so flushing both streams
+produces a complete bar for A and a partial bar for B.
+
+```text
+A complete minutes=3 close=102 volume=9
+B partial minutes=2 close=505 volume=30
+```
+
 ```python
 from kite_candle_kit import CandleAggregator
 
